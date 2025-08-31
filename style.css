@@ -24,12 +24,59 @@ body {
 
 /* 답변 버튼 스타일 */
 .answer-button {
-  display: flex !important;
+  @apply flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-2xl h-16 px-6 bg-pink-100 border-2 border-pink-200 text-pink-700 text-lg font-semibold leading-normal tracking-[0.015em] transition-all duration-300 ease-in-out;
+  box-shadow: 0 4px 12px rgba(248, 180, 196, 0.2);
+  position: relative;
+}
+
+.answer-button:hover {
+  @apply bg-pink-300 text-white border-pink-400;
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(248, 180, 196, 0.4);
+}
+
+.answer-button:active {
+  transform: scale(0.98);
+  box-shadow: 0 2px 8px rgba(248, 180, 196, 0.6);
+  transition: transform 0.1s ease-in-out;
 }
 
 .answer-button.selected {
-  @apply bg-pink-400;
-  transform: scale(1.02) !important;
+  @apply bg-pink-400 text-white border-pink-500 font-bold;
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(248, 180, 196, 0.5);
+  animation: buttonClick 0.3s ease-out;
+}
+
+@keyframes buttonClick {
+  0% {
+    transform: scale(1.05);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1.05);
+  }
+}
+
+/* 리플 효과 */
+.answer-button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.3s, height 0.3s;
+}
+
+.answer-button:active::before {
+  width: 300px;
+  height: 300px;
 }
 
 /* 버튼 기본 스타일 */
@@ -102,11 +149,11 @@ body {
   .text-4xl {
     @apply text-3xl;
   }
-  
+
   .text-3xl {
     @apply text-2xl;
   }
-  
+
   .answer-button {
     @apply h-12 text-sm;
   }
