@@ -24,28 +24,20 @@ body {
 
 /* 답변 버튼 스타일 */
 .answer-button {
-  @apply flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-2xl h-16 px-6 text-lg font-semibold leading-normal tracking-[0.015em] transition-all duration-300 ease-in-out;
-  background-color: #FF1493;
-  color: #FF1493;
-  border: 2px solid #FF1493;
-  box-shadow: 0 4px 12px rgba(255, 20, 147, 0.3);
+  @apply flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-2xl h-16 px-6 bg-pink-100 border-2 border-pink-200 text-pink-700 text-lg font-semibold leading-normal tracking-[0.015em] transition-all duration-300 ease-in-out;
+  box-shadow: 0 4px 12px rgba(248, 180, 196, 0.2);
 }
 
 .answer-button:hover {
-  background-color: #FF1493;
-  color: #FF1493;
-  border-color: #FF1493;
+  @apply bg-pink-300 text-white border-pink-400;
   transform: scale(1.05);
-  box-shadow: 0 6px 20px rgba(255, 20, 147, 0.5);
+  box-shadow: 0 6px 20px rgba(248, 180, 196, 0.4);
 }
 
 .answer-button.selected {
-  background-color: #FF1493;
-  color: #FF1493;
-  border-color: #FF1493;
-  font-weight: bold;
+  @apply bg-pink-400 text-white border-pink-500 font-bold;
   transform: scale(1.05);
-  box-shadow: 0 6px 20px rgba(255, 20, 147, 0.6);
+  box-shadow: 0 6px 20px rgba(248, 180, 196, 0.5);
 }
 
 /* 버튼 기본 스타일 */
