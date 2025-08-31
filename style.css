@@ -23,6 +23,10 @@ body {
 }
 
 /* 답변 버튼 스타일 */
+.answer-button {
+  display: flex !important;
+}
+
 .answer-button.selected {
   @apply bg-pink-400;
   transform: scale(1.02) !important;
