@@ -1,190 +1,206 @@
-/* 커스텀 스타일 */
+/* Tailwind 커스텀 스타일 */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 :root {
-    --pink: #e91e63;
+  --primary-color: #F8B4C4;
+  --secondary-color: #FDF0F3;
+  --text-color: #4A4A4A;
+  --primary-500: #F1C0E8;
+  --primary-600: #E5A9DB;
+  --secondary-900: #333333;
 }
 
+/* 기본 폰트 설정 */
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    line-height: 1.6;
+  font-family: 'Noto Sans KR', 'Inter', sans-serif;
+  min-height: 100vh;
 }
 
-.text-pink {
-    color: var(--pink) !important;
-}
-
-.bg-pink {
-    background-color: var(--pink) !important;
-}
-
-/* 카드 호버 효과 */
-.card {
-    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
-}
-
-.card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(0,0,0,0.15) !important;
-}
-
-/* 버튼 애니메이션 */
-.btn {
-    transition: all 0.2s ease-in-out;
-}
-
-.btn:hover {
-    transform: translateY(-1px);
+.font-gowun {
+  font-family: 'Gowun Dodum', sans-serif;
 }
 
 /* 답변 버튼 스타일 */
-.answer-btn {
-    min-height: 80px;
-    position: relative;
-    overflow: hidden;
+.answer-button {
+  @apply flex w-full cursor-pointer items-center justify-start overflow-hidden rounded-xl h-14 px-5 bg-white border border-gray-200 text-gray-800 text-base font-medium leading-normal tracking-[0.015em] transition-all duration-300 ease-in-out;
 }
 
-.answer-btn:hover {
-    transform: translateY(-2px);
+.answer-button:hover {
+  @apply bg-pink-300 text-white border-pink-300;
+  transform: scale(1.02);
 }
 
-.answer-btn.selected {
-    border-width: 3px;
+.answer-button.selected {
+  @apply bg-pink-300 text-white border-pink-300 font-bold;
 }
 
-.answer-btn.selected.btn-outline-success {
-    background-color: var(--bs-success);
-    color: white;
+/* 버튼 기본 스타일 */
+.btn-primary {
+  @apply bg-pink-300 text-white hover:bg-pink-400 transition-colors duration-300;
 }
 
-.answer-btn.selected.btn-outline-warning {
-    background-color: var(--bs-warning);
-    color: white;
+.btn-secondary {
+  @apply bg-gray-100 text-gray-700 hover:bg-gray-200 transition-colors duration-300;
 }
 
-.answer-btn.selected.btn-outline-danger {
-    background-color: var(--bs-danger);
-    color: white;
+/* 카드 호버 효과 */
+.card-hover {
+  @apply transition-transform duration-200 ease-in-out hover:transform hover:scale-105;
 }
 
 /* 진행률 바 애니메이션 */
-.progress-bar {
-    transition: width 0.5s ease-in-out;
+.progress-bar-animated {
+  transition: width 0.5s ease-in-out;
 }
 
-/* 결과 카드 애니메이션 */
+/* 페이드 인 애니메이션 */
 .fade-in {
-    animation: fadeIn 0.5s ease-in-out;
+  animation: fadeIn 0.5s ease-in-out;
 }
 
 @keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* 점수 표시 스타일 */
-.score-item {
-    border-radius: 10px;
-    padding: 15px;
-    text-align: center;
-    transition: all 0.3s ease;
-}
-
-.score-item:hover {
-    transform: scale(1.05);
-}
-
-.score-item.primary {
-    background: linear-gradient(135deg, var(--bs-primary), var(--bs-info));
-    color: white;
-}
-
-.score-item.secondary {
-    background-color: var(--bs-secondary);
-    color: white;
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* 호환성 카드 스타일 */
 .compatibility-card {
-    border-radius: 12px;
-    padding: 20px;
-    text-align: center;
-    height: 100%;
-    transition: all 0.3s ease;
+  @apply bg-blue-500 text-white p-4 rounded-lg text-center transition-all duration-300;
 }
 
 .compatibility-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  @apply transform scale-105 shadow-lg;
 }
 
 /* 개선 팁 카드 스타일 */
 .tip-card {
-    background: linear-gradient(135deg, var(--bs-light), #f8f9fa);
-    border-radius: 12px;
-    padding: 20px;
-    height: 100%;
-    border: 1px solid var(--bs-border-color);
-    transition: all 0.3s ease;
-}
-
-[data-bs-theme="dark"] .tip-card {
-    background: linear-gradient(135deg, var(--bs-dark), #343a40);
+  @apply bg-gray-50 border border-gray-200 p-4 rounded-lg transition-all duration-300;
 }
 
 .tip-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
-}
-
-/* 리스트 아이템 스타일 */
-.list-unstyled li {
-    padding: 8px 0;
-    border-bottom: 1px solid var(--bs-border-color);
-    position: relative;
-    padding-left: 25px;
-}
-
-.list-unstyled li:last-child {
-    border-bottom: none;
-}
-
-.list-unstyled li:before {
-    content: '•';
-    color: var(--bs-primary);
-    font-weight: bold;
-    position: absolute;
-    left: 0;
-}
-
-/* 반응형 텍스트 */
-@media (max-width: 768px) {
-    .display-4 {
-        font-size: 2rem;
-    }
-    
-    .display-5 {
-        font-size: 1.5rem;
-    }
-    
-    .answer-btn {
-        min-height: 60px;
-        font-size: 0.9rem;
-    }
+  @apply transform scale-105 shadow-md;
 }
 
 /* 스크롤 애니메이션 */
 .scroll-fade {
-    opacity: 0;
-    transform: translateY(30px);
-    transition: all 0.6s ease;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.6s ease;
 }
 
 .scroll-fade.visible {
-    opacity: 1;
-    transform: translateY(0);
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 반응형 디자인 */
+@media (max-width: 768px) {
+  .text-4xl {
+    @apply text-3xl;
+  }
+  
+  .text-3xl {
+    @apply text-2xl;
+  }
+  
+  .answer-button {
+    @apply h-12 text-sm;
+  }
+}
+
+/* 숨김/표시 유틸리티 */
+.hidden {
+  display: none !important;
+}
+
+.show {
+  display: block !important;
+}
+
+/* 그라데이션 배경 */
+.gradient-bg {
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-600));
+}
+
+/* 그림자 효과 */
+.shadow-soft {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* 리스트 스타일 */
+.custom-list li {
+  @apply py-2 border-b border-gray-200 last:border-b-0;
+}
+
+.custom-list li::before {
+  content: '•';
+  @apply text-pink-400 font-bold mr-3;
+}
+
+/* 네비게이션 스타일 */
+.nav-item.active {
+  @apply text-pink-400;
+}
+
+.nav-item.active svg {
+  @apply text-pink-400;
+}
+
+/* 결과 아이콘 색상 변경 */
+.result-icon-secure {
+  @apply bg-gradient-to-br from-green-300 to-green-500;
+}
+
+.result-icon-anxious {
+  @apply bg-gradient-to-br from-red-300 to-red-500;
+}
+
+.result-icon-avoidant {
+  @apply bg-gradient-to-br from-blue-300 to-blue-500;
+}
+
+.result-icon-fearful {
+  @apply bg-gradient-to-br from-purple-300 to-purple-500;
+}
+
+/* 결과 배경 색상 */
+.result-bg-secure {
+  @apply bg-green-50;
+}
+
+.result-bg-anxious {
+  @apply bg-red-50;
+}
+
+.result-bg-avoidant {
+  @apply bg-blue-50;
+}
+
+.result-bg-fearful {
+  @apply bg-purple-50;
+}
+
+/* 배지 색상 */
+.badge-secure {
+  @apply bg-green-100 text-green-700;
+}
+
+.badge-anxious {
+  @apply bg-red-100 text-red-700;
+}
+
+.badge-avoidant {
+  @apply bg-blue-100 text-blue-700;
+}
+
+.badge-fearful {
+  @apply bg-purple-100 text-purple-700;
 }

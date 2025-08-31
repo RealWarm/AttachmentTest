@@ -1,0 +1,98 @@
+<html><head>
+<meta charset="utf-8"/>
+<link crossorigin="" href="https://fonts.gstatic.com/" rel="preconnect"/>
+<link as="style" href="https://fonts.googleapis.com/css2?display=swap&amp;family=Inter%3Awght%40400%3B500%3B700%3B900&amp;family=Noto+Sans%3Awght%40400%3B500%3B700%3B900" onload="this.rel='stylesheet'" rel="stylesheet"/>
+<title>Stitch Design</title>
+<link href="data:image/x-icon;base64," rel="icon" type="image/x-icon"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style type="text/tailwindcss">
+      :root {
+        --primary-500: #F1C0E8;
+        --primary-600: #E5A9DB;
+        --secondary-900: #333333;
+        --text-color: #111827;
+        --background-color: #ffffff;
+      }
+      .btn-primary {
+        @apply bg-[var(--primary-500)] text-white hover:bg-[var(--primary-600)] transition-colors duration-300;
+      }
+      .btn-secondary {
+        @apply bg-gray-100 text-gray-700 hover:bg-gray-200 transition-colors duration-300;
+      }
+      .answer-button {
+        @apply flex w-full cursor-pointer items-center justify-start overflow-hidden rounded-xl h-14 px-5 bg-white border border-gray-200 text-gray-800 text-base font-medium leading-normal tracking-[0.015em] transition-all duration-300 ease-in-out;
+      }
+      .answer-button:hover {
+        @apply bg-[var(--primary-500)] text-white border-[var(--primary-500)];
+        transform: scale(1.02);
+      }
+      .answer-button.selected {
+        @apply bg-[var(--primary-500)] text-white border-[var(--primary-500)] font-bold;
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-gray-50">
+<div class="relative flex size-full min-h-screen flex-col bg-[var(--background-color)] justify-between group/design-root overflow-x-hidden" style='font-family: "Noto Sans", Inter, sans-serif;'>
+<div class="flex flex-col">
+<div class="flex items-center bg-white p-4 pb-2 justify-between shadow-sm">
+<button class="text-[var(--secondary-900)]">
+<svg class="feather feather-arrow-left" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><line x1="19" x2="5" y1="12" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+</button>
+<h2 class="text-[var(--secondary-900)] text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">애착 유형 자가진단</h2>
+<div class="w-6"></div>
+</div>
+<div class="flex flex-col gap-4 p-6">
+<div class="flex items-center justify-between">
+<p class="text-[var(--secondary-900)] text-sm font-semibold">1/5</p>
+<p class="text-gray-500 text-sm font-medium">다음</p>
+</div>
+<div class="rounded-full bg-gray-200 h-2.5">
+<div class="h-2.5 rounded-full bg-[var(--primary-500)] transition-all duration-500 ease-in-out" style="width: 20%;"></div>
+</div>
+</div>
+<div class="px-6 py-8 text-center">
+<h3 class="text-[var(--secondary-900)] tracking-tight text-2xl font-bold leading-tight mb-8">이성을 구하는 방식에 대해 어떻게 생각하시나요?</h3>
+<div class="flex flex-col items-center gap-4">
+<button class="answer-button selected">
+<span class="truncate">이성을 구하는 것은 중요하지만, 전부는 아닙니다.</span>
+</button>
+<button class="answer-button">
+<span class="truncate">이성을 구하는 것은 제 삶의 주된 이유 중 하나이다.</span>
+</button>
+<button class="answer-button">
+<span class="truncate">이성을 구하는 것은 전체 관계에서 중요한 요소가 아니다.</span>
+</button>
+<button class="answer-button">
+<span class="truncate">이성을 구하는 것은 저에게 정말 중요한 이유이다.</span>
+</button>
+</div>
+</div>
+</div>
+<div class="sticky bottom-0">
+<div class="flex gap-2 border-t border-gray-100 bg-white px-4 pb-3 pt-2 shadow-t-md">
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-gray-500" href="#">
+<svg fill="none" height="24px" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="24px" xmlns="http://www.w3.org/2000/svg"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<p class="text-xs font-medium leading-normal tracking-[0.015em]">시작</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 rounded-full text-[var(--primary-600)]" href="#">
+<svg fill="currentColor" height="24px" viewBox="0 0 256 256" width="24px" xmlns="http://www.w3.org/2000/svg"><path d="M56,128a16,16,0,1,1-16-16A16,16,0,0,1,56,128ZM40,48A16,16,0,1,0,56,64,16,16,0,0,0,40,48Zm0,128a16,16,0,1,0,16,16A16,16,0,0,0,40,176Zm176-64H88a8,8,0,0,0-8,8v16a8,8,0,0,0,8,8H216a8,8,0,0,0,8-8V120A8,8,0,0,0,216,112Zm0-64H88a8,8,0,0,0-8,8V72a8,8,0,0,0,8,8H216a8,8,0,0,0,8-8V56A8,8,0,0,0,216,48Zm0,128H88a8,8,0,0,0-8,8v16a8,8,0,0,0,8,8H216a8,8,0,0,0,8-8V184A8,8,0,0,0,216,176Z"></path></svg>
+<p class="text-xs font-bold leading-normal tracking-[0.015em]">테스트</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-gray-500" href="#">
+<svg fill="none" height="24px" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="24px" xmlns="http://www.w3.org/2000/svg"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<p class="text-xs font-medium leading-normal tracking-[0.015em]">결과</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-gray-500" href="#">
+<svg fill="none" height="24px" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="24px" xmlns="http://www.w3.org/2000/svg"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<p class="text-xs font-medium leading-normal tracking-[0.015em]">정보</p>
+</a>
+</div>
+</div>
+</div>
+
+</body></html>

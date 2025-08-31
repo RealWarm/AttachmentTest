@@ -14,13 +14,14 @@ let scores = {
 const startScreen = document.getElementById('start-screen');
 const testScreen = document.getElementById('test-screen');
 const resultScreen = document.getElementById('result-screen');
+const mainResultView = document.getElementById('main-result-view');
+const detailedResultView = document.getElementById('detailed-result-view');
 const startBtn = document.getElementById('start-test');
 const restartBtn = document.getElementById('restart-test');
+const showDetailsBtn = document.getElementById('show-details');
 const progressBar = document.getElementById('progress-bar');
 const progressText = document.getElementById('progress-text');
-const questionNumber = document.getElementById('question-number');
 const questionText = document.getElementById('question-text');
-const answerButtons = document.querySelectorAll('.answer-btn');
 
 // 초기화
 document.addEventListener('DOMContentLoaded', async function() {
@@ -49,10 +50,19 @@ function initializeEventListeners() {
     startBtn.addEventListener('click', startTest);
     restartBtn.addEventListener('click', restartTest);
     
-    answerButtons.forEach(btn => {
-        btn.addEventListener('click', function() {
-            selectAnswer(parseInt(this.dataset.value));
-        });
+    if (showDetailsBtn) {
+        showDetailsBtn.addEventListener('click', showDetailedResult);
+    }
+    
+    // 답변 버튼 이벤트 리스너 (동적으로 추가)
+    document.addEventListener('click', function(e) {
+        if (e.target.classList.contains('answer-button') || e.target.closest('.answer-button')) {
+            const button = e.target.classList.contains('answer-button') ? e.target : e.target.closest('.answer-button');
+            const value = parseInt(button.dataset.value);
+            if (value) {
+                selectAnswer(value);
+            }
+        }
     });
 }
 
@@ -62,8 +72,8 @@ function startTest() {
     answers = [];
     scores = { secure: 0, anxious: 0, avoidant: 0, fearful: 0 };
     
-    startScreen.classList.add('d-none');
-    testScreen.classList.remove('d-none');
+    startScreen.classList.add('hidden');
+    testScreen.classList.remove('hidden');
     
     showQuestion();
 }
@@ -81,23 +91,22 @@ function showQuestion() {
     // 진행률 업데이트
     const progress = ((currentQuestion + 1) / questions.length) * 100;
     progressBar.style.width = `${progress}%`;
-    progressText.textContent = `${currentQuestion + 1} / ${questions.length}`;
+    progressText.textContent = `${currentQuestion + 1}/${questions.length}`;
     
     // 질문 표시
-    questionNumber.textContent = `질문 ${currentQuestion + 1}`;
     questionText.textContent = question.text;
     
-    // 버튼 초기화
+    // 답변 버튼 초기화
+    const answerButtons = document.querySelectorAll('.answer-button');
     answerButtons.forEach(btn => {
         btn.classList.remove('selected');
-        btn.classList.remove('btn-success', 'btn-warning', 'btn-danger');
-        btn.classList.add('btn-outline-success', 'btn-outline-warning', 'btn-outline-danger');
     });
 }
 
 // 답변 선택
 function selectAnswer(value) {
     // 버튼 시각적 업데이트
+    const answerButtons = document.querySelectorAll('.answer-button');
     answerButtons.forEach(btn => {
         btn.classList.remove('selected');
         if (parseInt(btn.dataset.value) === value) {
@@ -135,8 +144,8 @@ function calculateResults() {
 
 // 결과 표시
 function showResults() {
-    testScreen.classList.add('d-none');
-    resultScreen.classList.remove('d-none');
+    testScreen.classList.add('hidden');
+    resultScreen.classList.remove('hidden');
     
     // 가장 높은 점수의 애착유형 찾기
     const primaryType = Object.keys(scores).reduce((a, b) => 
@@ -146,161 +155,220 @@ function showResults() {
     const typeData = results[primaryType];
     
     // 메인 결과 표시
-    document.getElementById('attachment-type').textContent = typeData.name;
-    document.getElementById('attachment-description').textContent = typeData.description;
+    displayMainResult(primaryType, typeData);
     
-    // 점수 분석 표시
-    displayScoreBreakdown();
-    
-    // 상세 정보 표시
-    displayCharacteristics(typeData);
-    displayRelationshipBehavior(typeData);
-    displayStrengths(typeData);
-    displayWeaknesses(typeData);
-    displayCompatibility(typeData);
-    displayImprovementTips(typeData);
+    // 상세 결과 준비
+    prepareDetailedResult(primaryType, typeData);
     
     // 애니메이션 효과
     resultScreen.classList.add('fade-in');
 }
 
-// 점수 분석 표시
-function displayScoreBreakdown() {
-    const container = document.getElementById('score-breakdown');
-    container.innerHTML = '';
+// 메인 결과 표시
+function displayMainResult(primaryType, typeData) {
+    // 애착유형 표시
+    const typeElement = document.getElementById('attachment-type');
+    const badgeElement = document.getElementById('attachment-type-badge');
+    const descElement = document.getElementById('attachment-description');
+    const iconElement = document.getElementById('result-icon');
     
-    const typeNames = {
+    if (typeElement) typeElement.textContent = typeData.name;
+    if (badgeElement) badgeElement.textContent = getTypeBadgeText(primaryType);
+    if (descElement) descElement.textContent = typeData.description;
+    
+    // 아이콘과 배경 색상 설정
+    if (iconElement) {
+        iconElement.className = `w-24 h-24 mb-6 rounded-full flex items-center justify-center shadow-lg result-icon-${primaryType}`;
+    }
+    
+    // 배경 색상 설정
+    const resultContainer = document.querySelector('.bg-amber-50');
+    if (resultContainer) {
+        resultContainer.className = resultContainer.className.replace('bg-amber-50', `result-bg-${primaryType}`);
+    }
+    
+    // 배지 색상 설정
+    if (badgeElement) {
+        badgeElement.className = `text-sm font-medium mb-2 font-gowun px-4 py-2 rounded-full badge-${primaryType}`;
+    }
+}
+
+// 상세 결과 준비
+function prepareDetailedResult(primaryType, typeData) {
+    // 상세 결과 헤더
+    const detailedBadge = document.getElementById('detailed-type-badge');
+    const detailedName = document.getElementById('detailed-type-name');
+    const detailedDesc = document.getElementById('detailed-type-desc');
+    
+    if (detailedBadge) {
+        detailedBadge.textContent = getTypeBadgeText(primaryType);
+        detailedBadge.className = `inline-block text-sm font-bold px-4 py-2 rounded-full mb-4 badge-${primaryType}`;
+    }
+    if (detailedName) detailedName.textContent = typeData.name;
+    if (detailedDesc) detailedDesc.textContent = typeData.description;
+    
+    // 특징
+    displayCharacteristics(typeData);
+    
+    // 관계에서의 모습
+    displayRelationshipBehavior(typeData);
+    
+    // 장점
+    displayStrengths(typeData);
+    
+    // 단점
+    displayWeaknesses(typeData);
+    
+    // 호환성
+    displayCompatibility(typeData);
+    
+    // 개선 방법
+    displayImprovementTips(typeData);
+}
+
+// 애착유형 배지 텍스트 반환
+function getTypeBadgeText(type) {
+    const badges = {
         secure: '안정형',
         anxious: '불안-집착형',
         avoidant: '회피-거부형',
         fearful: '회피-공포형'
     };
-    
-    Object.entries(scores).forEach(([type, score]) => {
-        const maxScore = type === 'fearful' ? 9 : (type === 'avoidant' ? 15 : 18);
-        const percentage = Math.round((score / maxScore) * 100);
-        
-        const col = document.createElement('div');
-        col.className = 'col-md-3 col-6';
-        
-        const isPrimary = Object.keys(scores).reduce((a, b) => 
-            scores[a] > scores[b] ? a : b
-        ) === type;
-        
-        col.innerHTML = `
-            <div class="score-item ${isPrimary ? 'primary' : 'secondary'}">
-                <h6 class="mb-1">${typeNames[type]}</h6>
-                <div class="fs-4 fw-bold">${score}점</div>
-                <small>${percentage}%</small>
-            </div>
-        `;
-        
-        container.appendChild(col);
-    });
+    return badges[type] || '알 수 없음';
 }
 
 // 특징 표시
 function displayCharacteristics(typeData) {
-    const container = document.getElementById('characteristics-list');
-    container.innerHTML = '';
-    
-    typeData.characteristics.forEach(characteristic => {
-        const li = document.createElement('li');
-        li.textContent = characteristic;
-        container.appendChild(li);
-    });
+    const container = document.getElementById('characteristics-content');
+    if (container && typeData.characteristics) {
+        container.innerHTML = typeData.characteristics.join(' ');
+    }
 }
 
 // 관계에서의 모습 표시
 function displayRelationshipBehavior(typeData) {
     const container = document.getElementById('relationship-behavior-list');
-    container.innerHTML = '';
-    
-    typeData.relationshipBehavior.forEach(behavior => {
-        const li = document.createElement('li');
-        li.textContent = behavior;
-        container.appendChild(li);
-    });
+    if (container && typeData.relationshipBehavior) {
+        container.innerHTML = '';
+        typeData.relationshipBehavior.forEach(behavior => {
+            const li = document.createElement('li');
+            li.className = 'leading-relaxed';
+            li.textContent = behavior;
+            container.appendChild(li);
+        });
+    }
 }
 
 // 장점 표시
 function displayStrengths(typeData) {
     const container = document.getElementById('strengths-list');
-    container.innerHTML = '';
-    
-    typeData.strengths.forEach(strength => {
-        const li = document.createElement('li');
-        li.textContent = strength;
-        container.appendChild(li);
-    });
+    if (container && typeData.strengths) {
+        container.innerHTML = '';
+        typeData.strengths.forEach(strength => {
+            const li = document.createElement('li');
+            li.className = 'leading-relaxed';
+            li.textContent = strength;
+            container.appendChild(li);
+        });
+    }
 }
 
 // 단점 표시
 function displayWeaknesses(typeData) {
     const container = document.getElementById('weaknesses-list');
-    container.innerHTML = '';
-    
-    typeData.weaknesses.forEach(weakness => {
-        const li = document.createElement('li');
-        li.textContent = weakness;
-        container.appendChild(li);
-    });
+    if (container && typeData.weaknesses) {
+        container.innerHTML = '';
+        typeData.weaknesses.forEach(weakness => {
+            const li = document.createElement('li');
+            li.className = 'leading-relaxed';
+            li.textContent = weakness;
+            container.appendChild(li);
+        });
+    }
 }
 
 // 호환성 표시
 function displayCompatibility(typeData) {
     const container = document.getElementById('compatibility-list');
-    container.innerHTML = '';
-    
-    typeData.compatibility.forEach(comp => {
-        const col = document.createElement('div');
-        col.className = 'col-md-6 col-lg-4';
-        
-        col.innerHTML = `
-            <div class="compatibility-card bg-primary text-white">
-                <h6 class="mb-2">
-                    <i class="fas fa-heart me-2"></i>
-                    ${comp.type}
-                </h6>
-                <p class="mb-0 small">${comp.description}</p>
-            </div>
-        `;
-        
-        container.appendChild(col);
-    });
+    if (container && typeData.compatibility) {
+        container.innerHTML = '';
+        typeData.compatibility.forEach(comp => {
+            const div = document.createElement('div');
+            div.className = 'compatibility-card';
+            div.innerHTML = `
+                <h6 class="font-semibold mb-2">${comp.type}</h6>
+                <p class="text-sm">${comp.description}</p>
+            `;
+            container.appendChild(div);
+        });
+    }
 }
 
 // 개선 방법 표시
 function displayImprovementTips(typeData) {
     const container = document.getElementById('improvement-tips');
-    container.innerHTML = '';
-    
-    typeData.improvementTips.forEach((tip, index) => {
-        const col = document.createElement('div');
-        col.className = 'col-md-6 col-lg-4';
-        
-        col.innerHTML = `
-            <div class="tip-card">
-                <div class="d-flex align-items-center mb-3">
-                    <div class="bg-warning text-dark rounded-circle d-flex align-items-center justify-content-center me-3" 
-                         style="width: 40px; height: 40px; font-weight: bold;">
+    if (container && typeData.improvementTips) {
+        container.innerHTML = '';
+        typeData.improvementTips.forEach((tip, index) => {
+            const div = document.createElement('div');
+            div.className = 'tip-card';
+            div.innerHTML = `
+                <div class="flex items-center mb-3">
+                    <div class="bg-yellow-400 text-yellow-900 rounded-full w-8 h-8 flex items-center justify-center mr-3 font-bold text-sm">
                         ${index + 1}
                     </div>
-                    <h6 class="mb-0">${tip.title}</h6>
+                    <h6 class="font-semibold">${tip.title}</h6>
                 </div>
-                <p class="mb-0 small text-muted">${tip.description}</p>
-            </div>
-        `;
-        
-        container.appendChild(col);
-    });
+                <p class="text-sm text-gray-600">${tip.description}</p>
+            `;
+            container.appendChild(div);
+        });
+    }
+}
+
+// 상세 결과 보기
+function showDetailedResult() {
+    if (mainResultView && detailedResultView) {
+        mainResultView.classList.add('hidden');
+        detailedResultView.classList.remove('hidden');
+    }
+}
+
+// 메인 결과로 돌아가기
+function showMainResult() {
+    if (mainResultView && detailedResultView) {
+        detailedResultView.classList.add('hidden');
+        mainResultView.classList.remove('hidden');
+    }
+}
+
+// 시작 화면으로 돌아가기
+function goToStart() {
+    startScreen.classList.remove('hidden');
+    testScreen.classList.add('hidden');
+    resultScreen.classList.add('hidden');
+    if (mainResultView) mainResultView.classList.remove('hidden');
+    if (detailedResultView) detailedResultView.classList.add('hidden');
+}
+
+// 뒤로가기
+function goBack() {
+    if (detailedResultView && !detailedResultView.classList.contains('hidden')) {
+        showMainResult();
+    } else if (!resultScreen.classList.contains('hidden')) {
+        goToStart();
+    } else if (!testScreen.classList.contains('hidden')) {
+        goToStart();
+    }
 }
 
 // 테스트 재시작
 function restartTest() {
-    resultScreen.classList.add('d-none');
-    startScreen.classList.remove('d-none');
+    resultScreen.classList.add('hidden');
+    startScreen.classList.remove('hidden');
     resultScreen.classList.remove('fade-in');
+    if (mainResultView) mainResultView.classList.remove('hidden');
+    if (detailedResultView) detailedResultView.classList.add('hidden');
 }
 
 // 스크롤 애니메이션
