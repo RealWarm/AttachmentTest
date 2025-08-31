@@ -11,7 +11,7 @@
 </head>
 <body class="bg-pink-50">
     <div class="relative flex size-full min-h-screen flex-col justify-between overflow-x-hidden" style='font-family: "Noto Sans KR", sans-serif;'>
-        
+
         <!-- 시작 화면 -->
         <div id="start-screen" class="flex flex-col items-center justify-center flex-grow pt-12 px-8 text-center">
             <div class="w-full max-w-sm mx-auto">
@@ -44,7 +44,7 @@
                     <h2 class="text-gray-800 text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">애착 유형 자가진단</h2>
                     <div class="w-6"></div>
                 </div>
-                
+
                 <!-- 진행률 -->
                 <div class="flex flex-col gap-4 p-6">
                     <div class="flex items-center justify-between">
@@ -55,7 +55,7 @@
                         <div id="progress-bar" class="h-2.5 rounded-full bg-pink-300 transition-all duration-500 ease-in-out" style="width: 5%;"></div>
                     </div>
                 </div>
-                
+
                 <!-- 질문 영역 -->
                 <div class="px-6 py-8 text-center flex-grow">
                     <h3 id="question-text" class="text-gray-800 tracking-tight text-2xl font-bold leading-tight mb-8"></h3>
@@ -71,7 +71,7 @@
                         </button>
                     </div>
                 </div>
-                
+
                 <!-- 하단 네비게이션 -->
                 <div class="sticky bottom-0">
                     <div class="flex gap-2 border-t border-gray-100 bg-white px-4 pb-3 pt-2 shadow-t-md">
@@ -119,7 +119,7 @@
                         <h1 class="text-gray-800 text-lg font-bold">애착 유형 결과</h1>
                         <div class="w-8"></div>
                     </div>
-                    
+
                     <!-- 결과 내용 -->
                     <div class="flex flex-col items-center justify-center p-6 bg-amber-50 h-full flex-grow text-center">
                         <div id="result-icon" class="w-24 h-24 mb-6 rounded-full bg-gradient-to-br from-amber-200 to-amber-400 flex items-center justify-center shadow-lg">
@@ -131,7 +131,7 @@
                         <h2 id="attachment-type" class="text-gray-800 text-3xl font-bold leading-tight mb-4 font-gowun"></h2>
                         <p id="attachment-description" class="text-gray-600 text-base font-normal leading-relaxed max-w-sm font-gowun"></p>
                     </div>
-                    
+
                     <!-- 상세 보기 버튼 -->
                     <div class="px-6 pb-6 bg-amber-50">
                         <button id="show-details" class="w-full bg-gray-800 text-white font-bold py-3 px-4 rounded-xl hover:bg-gray-700 transition-all duration-300 transform hover:scale-105 mb-4">
@@ -142,7 +142,7 @@
                         </button>
                     </div>
                 </div>
-                
+
                 <!-- 상세 분석 화면 -->
                 <div id="detailed-result-view" class="hidden w-full max-w-md mx-auto bg-white shadow-md min-h-screen">
                     <!-- 헤더 -->
@@ -157,7 +157,7 @@
                             <div class="w-8"></div>
                         </div>
                     </div>
-                    
+
                     <!-- 상세 내용 -->
                     <main class="p-6 pb-24">
                         <div class="mb-8 text-center">
@@ -165,7 +165,7 @@
                             <h2 id="detailed-type-name" class="text-gray-900 text-3xl font-bold leading-tight tracking-tight"></h2>
                             <p id="detailed-type-desc" class="text-gray-500 mt-2"></p>
                         </div>
-                        
+
                         <div class="space-y-8">
                             <!-- 특징 -->
                             <div>
@@ -177,7 +177,7 @@
                                 </h3>
                                 <div id="characteristics-content" class="text-gray-600 text-base leading-relaxed bg-gray-50 p-4 rounded-lg"></div>
                             </div>
-                            
+
                             <!-- 관계에서의 모습 -->
                             <div>
                                 <h3 class="text-xl font-bold text-gray-800 mb-3 flex items-center">
@@ -188,7 +188,7 @@
                                 </h3>
                                 <ul id="relationship-behavior-list" class="space-y-3 text-gray-600 list-inside list-disc bg-gray-50 p-4 rounded-lg"></ul>
                             </div>
-                            
+
                             <!-- 장점 -->
                             <div>
                                 <h3 class="text-xl font-bold text-gray-800 mb-3 flex items-center">
@@ -199,7 +199,7 @@
                                 </h3>
                                 <ul id="strengths-list" class="space-y-3 text-gray-600 list-inside list-disc bg-gray-50 p-4 rounded-lg"></ul>
                             </div>
-                            
+
                             <!-- 단점 -->
                             <div>
                                 <h3 class="text-xl font-bold text-gray-800 mb-3 flex items-center">
@@ -210,7 +210,7 @@
                                 </h3>
                                 <ul id="weaknesses-list" class="space-y-3 text-gray-600 list-inside list-disc bg-gray-50 p-4 rounded-lg"></ul>
                             </div>
-                            
+
                             <!-- 호환성 -->
                             <div>
                                 <h3 class="text-xl font-bold text-gray-800 mb-3 flex items-center">
@@ -221,7 +221,7 @@
                                 </h3>
                                 <div id="compatibility-list" class="space-y-3"></div>
                             </div>
-                            
+
                             <!-- 개선 방법 -->
                             <div>
                                 <h3 class="text-xl font-bold text-gray-800 mb-3 flex items-center">
@@ -235,7 +235,7 @@
                         </div>
                     </main>
                 </div>
-                
+
                 <!-- 하단 네비게이션 -->
                 <div class="sticky bottom-0">
                     <div class="flex gap-2 border-t border-gray-200 bg-white px-4 pb-3 pt-2">

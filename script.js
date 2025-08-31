@@ -130,14 +130,20 @@ function calculateResults() {
         const answer = answers[index];
         const type = question.type;
         
+        // 3지선다 점수 가중치 적용
+        let score = answer;
+        if (answer === 3) score = 5; // "그렇다" -> 5점
+        if (answer === 2) score = 3; // "보통이다" -> 3점
+        if (answer === 1) score = 1; // "아니다" -> 1점
+        
         if (type === 'secure') {
-            scores.secure += answer;
+            scores.secure += score;
         } else if (type === 'anxious') {
-            scores.anxious += answer;
+            scores.anxious += score;
         } else if (type === 'avoidant') {
-            scores.avoidant += answer;
+            scores.avoidant += score;
         } else if (type === 'fearful') {
-            scores.fearful += answer;
+            scores.fearful += score;
         }
     });
 }
